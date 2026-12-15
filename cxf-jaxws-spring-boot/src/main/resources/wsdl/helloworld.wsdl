@@ -61,7 +61,7 @@
   <wsdl:service name="HelloWorld_Service">
     <wsdl:documentation>Hello World service</wsdl:documentation>
     <wsdl:port name="HelloWorld_Port" binding="tns:HelloWorld_SoapBinding">
-      <soap:address location="http://localhost:9090/codenotfound/ws/helloworld" />
+      <soap:address location="http://localhost:8080/codenotfound/ws/helloworld" />
     </wsdl:port>
   </wsdl:service>
 

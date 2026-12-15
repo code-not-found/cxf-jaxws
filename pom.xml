@@ -18,6 +18,7 @@
   <url>https://github.com/code-not-found/cxf-jaxws</url>
 
   <modules>
+    <module>cxf-jaxws-spring-boot</module>
   </modules>
 
 </project>
