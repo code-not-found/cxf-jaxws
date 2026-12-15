@@ -50,7 +50,7 @@
     <wsdl:operation name="listFlights">
       <wsdl:input message="tns:listFlightsRequest" />
       <wsdl:output message="tns:listFlightsResponse" />
-      <wsdl:fault name="listFlightsFault" message="tns:listFlightsFault"></wsdl:fault>
+      <wsdl:fault name="listFlightsFault" message="tns:listFlightsFault" />
     </wsdl:operation>
   </wsdl:portType>
 
@@ -69,4 +69,11 @@
       </wsdl:fault>
     </wsdl:operation>
   </wsdl:binding>
+
+  <wsdl:service name="TicketAgentService">
+    <wsdl:port name="TicketAgentPort" binding="tns:TicketAgentSoap">
+      <soap:address location="http://localhost:8080/codenotfound/ws/ticketagent" />
+    </wsdl:port>
+  </wsdl:service>
+
 </wsdl:definitions>

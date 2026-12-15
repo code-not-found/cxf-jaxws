@@ -22,6 +22,7 @@
     <module>cxf-jaxws-jetty-xml-config</module>
     <module>cxf-jaxws-soap-header</module>
     <module>cxf-jaxws-soap-header-explicit</module>
+    <module>cxf-jaxws-logging-logback</module>
   </modules>
 
 </project>

@@ -38,7 +38,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Apache CXF Logging Example](cxf-jaxws-logging-logback/README.md) | Log the SOAP request, response and fault messages with the CXF logging feature in Spring Boot | Being updated |
+| [Apache CXF Logging Example](cxf-jaxws-logging-logback/README.md) | Log the SOAP request, response and fault messages with the CXF logging feature in Spring Boot | Up to date |
 | [Apache CXF Logging with Logback Example](cxf-jaxws-jetty-logging-logback/README.md) | Log the SOAP messages with SLF4J and Logback, without Spring Boot | Being updated |
 | [Apache CXF Logging with Log4j 2 Example](cxf-jaxws-jetty-logging-log4j2/README.md) | Log the SOAP messages with SLF4J and Log4j 2, without Spring Boot | Being updated |
 
