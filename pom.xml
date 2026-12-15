@@ -21,6 +21,7 @@
     <module>cxf-jaxws-spring-boot</module>
     <module>cxf-jaxws-jetty-xml-config</module>
     <module>cxf-jaxws-soap-header</module>
+    <module>cxf-jaxws-soap-header-explicit</module>
   </modules>
 
 </project>

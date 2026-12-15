@@ -32,7 +32,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Apache CXF SOAP Header Example](cxf-jaxws-soap-header/README.md) | Add an implicit SOAP header (defined only in the binding) and read it in the endpoint | Up to date |
-| [Apache CXF Explicit SOAP Header Example](cxf-jaxws-soap-header-explicit/README.md) | Add an explicit SOAP header (part of the port type) and read it in the endpoint | Being updated |
+| [Apache CXF Explicit SOAP Header Example](cxf-jaxws-soap-header-explicit/README.md) | Add an explicit SOAP header (part of the port type) and read it in the endpoint | Up to date |
 
 ### Logging
 

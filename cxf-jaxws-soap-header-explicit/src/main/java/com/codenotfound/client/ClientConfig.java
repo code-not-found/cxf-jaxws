@@ -9,16 +9,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ClientConfig {
 
-  @Value("${client.ticketagent.address}")
-  private String address;
-
-  @Bean(name = "ticketAgentProxy")
-  public TicketAgent ticketAgentProxy() {
-    JaxWsProxyFactoryBean jaxWsProxyFactoryBean =
-        new JaxWsProxyFactoryBean();
+  @Bean
+  public TicketAgent ticketAgentProxy(@Value("${app.ticketagent.address}") String address) {
+    JaxWsProxyFactoryBean jaxWsProxyFactoryBean = new JaxWsProxyFactoryBean();
     jaxWsProxyFactoryBean.setServiceClass(TicketAgent.class);
     jaxWsProxyFactoryBean.setAddress(address);
 
-    return (TicketAgent) jaxWsProxyFactoryBean.create();
+    return jaxWsProxyFactoryBean.create(TicketAgent.class);
   }
 }
