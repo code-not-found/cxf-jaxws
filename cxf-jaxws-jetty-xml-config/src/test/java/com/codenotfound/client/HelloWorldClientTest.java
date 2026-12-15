@@ -1,58 +1,49 @@
 package com.codenotfound.client;
 
-import static org.junit.Assert.assertEquals;
+import static org.assertj.core.api.Assertions.assertThat;
 
-import org.apache.cxf.jaxws.JaxWsServerFactoryBean;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import jakarta.xml.ws.Endpoint;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
+import org.springframework.test.util.TestSocketUtils;
 
-import com.codenotfound.client.HelloWorldClient;
 import com.codenotfound.endpoint.HelloWorldImpl;
-import com.codenotfound.services.helloworld.Person;
 
-@RunWith(SpringJUnit4ClassRunner.class)
-@ContextConfiguration(
-    locations = {"classpath:/META-INF/spring/context-requester.xml"})
-public class HelloWorldClientTest {
+@SpringJUnitConfig(locations = "classpath:spring/client-context.xml")
+class HelloWorldClientTest {
 
-  private static String ENDPOINT_ADDRESS =
-      "http://localhost:9090/codenotfound/services/helloworld";
+  private static final String ADDRESS =
+      "http://localhost:" + TestSocketUtils.findAvailableTcpPort() + "/codenotfound/ws/helloworld";
+
+  private static Endpoint endpoint;
 
   @Autowired
-  private HelloWorldClient helloWorldClientBean;
+  private HelloWorldClient helloWorldClient;
 
-  @BeforeClass
-  public static void setUpBeforeClass() throws Exception {
-    createServerEndpoint();
+  @DynamicPropertySource
+  static void helloWorldAddress(DynamicPropertyRegistry registry) {
+    registry.add("app.helloworld.address", () -> ADDRESS);
+  }
+
+  @BeforeAll
+  static void publishEndpoint() {
+    // the standard JAX-WS API: CXF publishes the endpoint on an embedded Jetty server
+    endpoint = Endpoint.publish(ADDRESS, new HelloWorldImpl());
+  }
+
+  @AfterAll
+  static void stopEndpoint() {
+    endpoint.stop();
   }
 
   @Test
-  public void testSayHello() {
-    Person person = new Person();
-    person.setFirstName("Jane");
-    person.setLastName("Doe");
-
-    assertEquals("Hello Jane Doe!",
-        helloWorldClientBean.sayHello(person));
-  }
-
-  private static void createServerEndpoint() {
-    // use a CXF JaxWsServerFactoryBean to create JAX-WS endpoints
-    JaxWsServerFactoryBean jaxWsServerFactoryBean =
-        new JaxWsServerFactoryBean();
-
-    // set the HelloWorld implementation
-    HelloWorldImpl implementor = new HelloWorldImpl();
-    jaxWsServerFactoryBean.setServiceBean(implementor);
-
-    // set the address at which the HelloWorld endpoint will be exposed
-    jaxWsServerFactoryBean.setAddress(ENDPOINT_ADDRESS);
-
-    // create the server
-    jaxWsServerFactoryBean.create();
+  void testSayHello() {
+    assertThat(helloWorldClient.sayHello("Jane", "Doe")).isEqualTo("Hello Jane Doe!");
   }
 }

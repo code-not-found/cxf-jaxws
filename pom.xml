@@ -19,6 +19,7 @@
 
   <modules>
     <module>cxf-jaxws-spring-boot</module>
+    <module>cxf-jaxws-jetty-xml-config</module>
   </modules>
 
 </project>

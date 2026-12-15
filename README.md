@@ -25,7 +25,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Apache CXF Spring Boot Example](cxf-jaxws-spring-boot/README.md) | Generate the code from a WSDL and publish a SOAP endpoint and client with the CXF Spring Boot starter | Up to date |
-| [Apache CXF Contract First Example](cxf-jaxws-jetty-xml-config/README.md) | Do the same without Spring Boot: a WAR with a Spring XML configuration, deployed on Jetty | Being updated |
+| [Apache CXF Contract First Example](cxf-jaxws-jetty-xml-config/README.md) | Do the same without Spring Boot: a WAR with a Spring XML configuration, deployed on Jetty | Up to date |
 
 ### SOAP Headers
 
