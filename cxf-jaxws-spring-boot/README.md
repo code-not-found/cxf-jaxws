@@ -254,6 +254,9 @@ CXF writes the generated classes to `target/generated-sources/cxf`, and Maven ad
 * `HelloWorldService`: a JAX-WS service class, a way to create a client that we don't use here.
 * `Person`, `Greeting` and `ObjectFactory`: JAXB classes for the XML elements in the schema.
 
+> [!NOTE]
+> The generated classes are not in the repository: the build creates them. Their packages come from the target namespaces: `com.codenotfound.services.helloworld` from the WSDL (`http://codenotfound.com/services/helloworld`), and `com.codenotfound.types.helloworld` from the schema (`http://codenotfound.com/types/helloworld`). If your IDE reports these packages as missing, run `./mvnw generate-sources` and reload the Maven project in the IDE.
+
 ## The Spring Boot Application
 
 `SpringCxfApplication` starts Spring Boot, which in turn starts the embedded Tomcat server and runs the auto-configuration of the CXF starter.
