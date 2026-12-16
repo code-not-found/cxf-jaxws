@@ -10,16 +10,12 @@ import com.codenotfound.services.helloworld.HelloWorldPortType;
 @Configuration
 public class ClientConfig {
 
-  @Value("${client.ticketagent.address}")
-  private String address;
-
-  @Bean(name = "helloWorldProxy")
-  public HelloWorldPortType helloWorldProxy() {
-    JaxWsProxyFactoryBean jaxWsProxyFactoryBean =
-        new JaxWsProxyFactoryBean();
+  @Bean
+  public HelloWorldPortType helloWorldProxy(@Value("${app.helloworld.address}") String address) {
+    JaxWsProxyFactoryBean jaxWsProxyFactoryBean = new JaxWsProxyFactoryBean();
     jaxWsProxyFactoryBean.setServiceClass(HelloWorldPortType.class);
     jaxWsProxyFactoryBean.setAddress(address);
 
-    return (HelloWorldPortType) jaxWsProxyFactoryBean.create();
+    return jaxWsProxyFactoryBean.create(HelloWorldPortType.class);
   }
 }

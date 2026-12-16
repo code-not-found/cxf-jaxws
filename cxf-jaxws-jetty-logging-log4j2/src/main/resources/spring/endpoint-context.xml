@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:cxf="http://cxf.apache.org/core"
+  xmlns:jaxws="http://cxf.apache.org/jaxws"
+  xsi:schemaLocation="
+    http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd
+    http://cxf.apache.org/core http://cxf.apache.org/schemas/core.xsd
+    http://cxf.apache.org/jaxws http://cxf.apache.org/schemas/jaxws.xsd">
+
+  <!-- the CXF bus and the transports, shared by all endpoints -->
+  <import resource="classpath:META-INF/cxf/cxf.xml" />
+
+  <!-- logs the messages of every endpoint on the bus -->
+  <cxf:bus>
+    <cxf:features>
+      <bean class="org.apache.cxf.ext.logging.LoggingFeature">
+        <!-- indents the XML of the SOAP messages -->
+        <property name="prettyLogging" value="true" />
+      </bean>
+    </cxf:features>
+  </cxf:bus>
+
+  <!-- publishes HelloWorldImpl at <CXFServlet path>/helloworld -->
+  <jaxws:endpoint id="helloWorldEndpoint"
+    implementor="com.codenotfound.endpoint.HelloWorldImpl" address="/helloworld" />
+
+</beans>

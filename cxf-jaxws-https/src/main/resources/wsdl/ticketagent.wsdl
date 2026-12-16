@@ -54,4 +54,11 @@
       </wsdl:output>
     </wsdl:operation>
   </wsdl:binding>
+
+  <wsdl:service name="TicketAgentService">
+    <wsdl:port name="TicketAgentPort" binding="tns:TicketAgentSoap">
+      <soap:address location="https://localhost:8443/codenotfound/ws/ticketagent" />
+    </wsdl:port>
+  </wsdl:service>
+
 </wsdl:definitions>

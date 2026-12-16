@@ -55,8 +55,7 @@
       transport="http://schemas.xmlsoap.org/soap/http" />
     <wsdl:operation name="listFlights">
       <wsdl:input>
-        <soap:header message="tns:listFlightsRequest" part="header"
-          use="literal"></soap:header>
+        <soap:header message="tns:listFlightsRequest" part="header" use="literal" />
         <soap:body parts="body" use="literal" />
       </wsdl:input>
       <wsdl:output>
@@ -64,4 +63,11 @@
       </wsdl:output>
     </wsdl:operation>
   </wsdl:binding>
+
+  <wsdl:service name="TicketAgentService">
+    <wsdl:port name="TicketAgentPort" binding="tns:TicketAgentSoap">
+      <soap:address location="http://localhost:8080/codenotfound/ws/ticketagent" />
+    </wsdl:port>
+  </wsdl:service>
+
 </wsdl:definitions>

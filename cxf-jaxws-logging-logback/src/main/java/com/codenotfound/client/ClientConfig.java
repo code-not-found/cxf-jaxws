@@ -11,36 +11,19 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ClientConfig {
 
-  @Value("${client.ticketagent.address}")
-  private String address;
-
-  @Bean(name = "ticketAgentProxy")
-  public TicketAgent ticketAgentProxy() {
-    JaxWsProxyFactoryBean jaxWsProxyFactoryBean =
-        new JaxWsProxyFactoryBean();
+  @Bean
+  public TicketAgent ticketAgentProxy(@Value("${app.ticketagent.address}") String address) {
+    JaxWsProxyFactoryBean jaxWsProxyFactoryBean = new JaxWsProxyFactoryBean();
     jaxWsProxyFactoryBean.setServiceClass(TicketAgent.class);
     jaxWsProxyFactoryBean.setAddress(address);
 
-    // add an interceptor to log the outgoing request messages
-    jaxWsProxyFactoryBean.getOutInterceptors()
-        .add(loggingOutInterceptor());
-    // add an interceptor to log the incoming response messages
-    jaxWsProxyFactoryBean.getInInterceptors()
-        .add(loggingInInterceptor());
-    // add an interceptor to log the incoming fault messages
-    jaxWsProxyFactoryBean.getInFaultInterceptors()
-        .add(loggingInInterceptor());
+    // logs the requests that the client sends
+    jaxWsProxyFactoryBean.getOutInterceptors().add(new LoggingOutInterceptor());
+    // logs the responses that the client receives
+    jaxWsProxyFactoryBean.getInInterceptors().add(new LoggingInInterceptor());
+    // logs the faults that the client receives: they go through a chain of their own
+    jaxWsProxyFactoryBean.getInFaultInterceptors().add(new LoggingInInterceptor());
 
-    return (TicketAgent) jaxWsProxyFactoryBean.create();
-  }
-
-  @Bean
-  public LoggingOutInterceptor loggingOutInterceptor() {
-    return new LoggingOutInterceptor();
-  }
-
-  @Bean
-  public LoggingInInterceptor loggingInInterceptor() {
-    return new LoggingInInterceptor();
+    return jaxWsProxyFactoryBean.create(TicketAgent.class);
   }
 }

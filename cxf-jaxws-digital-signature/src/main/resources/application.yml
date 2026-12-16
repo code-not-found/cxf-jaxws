@@ -1,12 +1,48 @@
-client:
-  ticketagent:
-    address: http://localhost:9090/codenotfound/ws/ticketagent
-    keystore-alias: client-keypair
-
 server:
-  port: 9090
-  ticketagent:
-    keystore-alias: server-keypair
+  port: 8080
 
 cxf:
+  # base path of the CXF servlet: all web services are available under this path
   path: /codenotfound/ws
+
+spring:
+  ssl:
+    # the SSL bundles only hold the keys and certificates: the messages are signed, not sent over TLS
+    bundle:
+      jks:
+        server:
+          # the private key and certificate the server signs its responses with
+          key:
+            alias: server
+          keystore:
+            location: classpath:ssl/server-keystore.p12
+            password: server-keystore-p455w0rd
+            type: PKCS12
+          # the certificate the server checks the signature of the requests with
+          truststore:
+            location: classpath:ssl/server-truststore.p12
+            password: server-truststore-p455w0rd
+            type: PKCS12
+        client:
+          # the private key and certificate the client signs its requests with
+          key:
+            alias: client
+          keystore:
+            location: classpath:ssl/client-keystore.p12
+            password: client-keystore-p455w0rd
+            type: PKCS12
+          # the certificate the client checks the signature of the responses with
+          truststore:
+            location: classpath:ssl/client-truststore.p12
+            password: client-truststore-p455w0rd
+            type: PKCS12
+
+app:
+  ticketagent:
+    # address of the Ticket Agent web service, used by the client
+    address: http://localhost:${server.port}/codenotfound/ws/ticketagent
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

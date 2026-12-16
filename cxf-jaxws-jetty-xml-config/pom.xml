@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>com.codenotfound</groupId>
@@ -9,25 +9,51 @@
   <packaging>war</packaging>
 
   <name>cxf-jaxws-jetty-xml-config</name>
-  <description>JAX-WS - CXF Contract First Hello World Webservice Tutorial</description>
-  <url>https://codenotfound.com/jaxws-cxf-contract-first-hello-world-webservice-tutorial.html</url>
+  <description>Apache CXF Contract First Example</description>
+  <url>https://github.com/code-not-found/cxf-jaxws/tree/master/cxf-jaxws-jetty-xml-config</url>
 
   <properties>
+    <java.version>25</java.version>
+    <maven.compiler.release>${java.version}</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <java.version>1.8</java.version>
 
-    <cxf.version>3.2.1</cxf.version>
-    <spring.version>4.3.13.RELEASE</spring.version>
-    <logback.version>1.2.3</logback.version>
-    <junit.version>4.12</junit.version>
+    <cxf.version>4.2.5</cxf.version>
+    <spring.version>7.1.0</spring.version>
+    <jetty.version>12.1.16</jetty.version>
+    <slf4j.version>2.0.20</slf4j.version>
+    <logback.version>1.6.8</logback.version>
 
-    <maven-compiler-plugin.version>3.7.0</maven-compiler-plugin.version>
-    <jetty-maven-plugin.version>9.4.8.v20171121</jetty-maven-plugin.version>
-    <maven-failsafe-plugin.version>2.20.1</maven-failsafe-plugin.version>
+    <junit.version>6.1.3</junit.version>
+    <assertj.version>3.27.7</assertj.version>
+
+    <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+    <maven-war-plugin.version>3.5.1</maven-war-plugin.version>
+    <maven-surefire-plugin.version>3.7.0</maven-surefire-plugin.version>
+    <maven-failsafe-plugin.version>3.7.0</maven-failsafe-plugin.version>
+    <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
   </properties>
 
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-framework-bom</artifactId>
+        <version>${spring.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>${junit.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
   <dependencies>
-    <!-- cxf -->
+    <!-- the JAX-WS runtime and the CXFServlet -->
     <dependency>
       <groupId>org.apache.cxf</groupId>
       <artifactId>cxf-rt-frontend-jaxws</artifactId>
@@ -38,87 +64,151 @@
       <artifactId>cxf-rt-transports-http</artifactId>
       <version>${cxf.version}</version>
     </dependency>
-    <dependency>
-      <groupId>org.apache.cxf</groupId>
-      <!-- Jetty is needed if you're are not using the CXFServlet -->
-      <artifactId>cxf-rt-transports-http-jetty</artifactId>
-      <version>${cxf.version}</version>
-    </dependency>
-    <!-- spring -->
+    <!-- reads the Spring XML configuration, and starts it in the web application -->
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-context</artifactId>
-      <version>${spring.version}</version>
     </dependency>
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-web</artifactId>
-      <version>${spring.version}</version>
     </dependency>
+    <!-- logging -->
     <dependency>
-      <groupId>org.springframework</groupId>
-      <artifactId>spring-test</artifactId>
-      <version>${spring.version}</version>
-      <scope>test</scope>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>${slf4j.version}</version>
     </dependency>
-    <!-- logback -->
     <dependency>
       <groupId>ch.qos.logback</groupId>
       <artifactId>logback-classic</artifactId>
       <version>${logback.version}</version>
     </dependency>
-    <!-- junit -->
+
+    <!-- an embedded Jetty, so the unit test can publish the endpoint without a servlet container -->
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>${junit.version}</version>
+      <groupId>org.apache.cxf</groupId>
+      <artifactId>cxf-rt-transports-http-jetty</artifactId>
+      <version>${cxf.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
 
   <build>
     <plugins>
-      <!-- maven-compiler-plugin -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>${maven-compiler-plugin.version}</version>
-        <configuration>
-          <source>${java.version}</source>
-          <target>${java.version}</target>
-        </configuration>
       </plugin>
-      <!-- jetty-maven-plugin -->
       <plugin>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-maven-plugin</artifactId>
-        <version>${jetty-maven-plugin.version}</version>
-        <configuration>
-          <httpConnector>
-            <port>9090</port>
-          </httpConnector>
-          <stopPort>8005</stopPort>
-          <stopKey>STOP</stopKey>
-          <daemon>true</daemon>
-        </configuration>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>${maven-war-plugin.version}</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>${maven-surefire-plugin.version}</version>
+      </plugin>
+      <!-- generates the Java code from the WSDL -->
+      <plugin>
+        <groupId>org.apache.cxf</groupId>
+        <artifactId>cxf-codegen-plugin</artifactId>
+        <version>${cxf.version}</version>
         <executions>
+          <execution>
+            <goals>
+              <goal>wsdl2java</goal>
+            </goals>
+            <configuration>
+              <!-- wsdl2java runs in its own JVM, with Logback on the classpath but without our
+                logback.xml (copied later in the build): without it, Logback logs everything -->
+              <additionalJvmArgs>-Dlogback.configurationFile=${project.basedir}/src/main/resources/logback.xml</additionalJvmArgs>
+              <wsdlOptions>
+                <wsdlOption>
+                  <wsdl>${project.basedir}/src/main/resources/wsdl/helloworld.wsdl</wsdl>
+                  <wsdlLocation>classpath:wsdl/helloworld.wsdl</wsdlLocation>
+                </wsdlOption>
+              </wsdlOptions>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- picks free ports for the Jetty of the integration test -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>${build-helper-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>reserve-ports</id>
+            <phase>pre-integration-test</phase>
+            <goals>
+              <goal>reserve-network-port</goal>
+            </goals>
+            <configuration>
+              <portNames>
+                <portName>jetty.http.port</portName>
+                <portName>jetty.stop.port</portName>
+              </portNames>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- runs the WAR on Jetty: ./mvnw jetty:run, and around the integration test -->
+      <plugin>
+        <groupId>org.eclipse.jetty.ee11</groupId>
+        <artifactId>jetty-ee11-maven-plugin</artifactId>
+        <version>${jetty.version}</version>
+        <executions>
+          <!-- deploys the WAR on Jetty, in the Maven process, before the integration test -->
           <execution>
             <id>start-jetty</id>
             <phase>pre-integration-test</phase>
             <goals>
-              <goal>start</goal>
+              <goal>start-war</goal>
             </goals>
+            <configuration>
+              <httpConnector>
+                <port>${jetty.http.port}</port>
+              </httpConnector>
+              <stopPort>${jetty.stop.port}</stopPort>
+              <stopKey>stop-jetty</stopKey>
+            </configuration>
           </execution>
+          <!-- and stops it afterwards -->
           <execution>
             <id>stop-jetty</id>
             <phase>post-integration-test</phase>
             <goals>
               <goal>stop</goal>
             </goals>
+            <configuration>
+              <stopPort>${jetty.stop.port}</stopPort>
+              <stopKey>stop-jetty</stopKey>
+              <stopWait>10</stopWait>
+            </configuration>
           </execution>
         </executions>
       </plugin>
-      <!-- maven-failsafe-plugin -->
+      <!-- runs the integration tests (*IT classes) against the WAR on Jetty -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
@@ -131,31 +221,13 @@
             </goals>
           </execution>
         </executions>
-      </plugin>
-      <!-- cxf-codegen-plugin -->
-      <plugin>
-        <groupId>org.apache.cxf</groupId>
-        <artifactId>cxf-codegen-plugin</artifactId>
-        <version>${cxf.version}</version>
-        <executions>
-          <execution>
-            <id>generate-sources</id>
-            <phase>generate-sources</phase>
-            <configuration>
-              <sourceRoot>${project.build.directory}/generated/cxf</sourceRoot>
-              <wsdlOptions>
-                <wsdlOption>
-                  <wsdl>${project.basedir}/src/main/resources/wsdl/helloworld.wsdl</wsdl>
-                  <wsdlLocation>classpath:wsdl/helloworld.wsdl</wsdlLocation>
-                </wsdlOption>
-              </wsdlOptions>
-            </configuration>
-            <goals>
-              <goal>wsdl2java</goal>
-            </goals>
-          </execution>
-        </executions>
+        <configuration>
+          <systemPropertyVariables>
+            <app.helloworld.address>http://localhost:${jetty.http.port}/codenotfound/ws/helloworld</app.helloworld.address>
+          </systemPropertyVariables>
+        </configuration>
       </plugin>
     </plugins>
   </build>
+
 </project>

@@ -1,9 +1,16 @@
-client:
-  ticketagent:
-    address: http://localhost:9090/codenotfound/ws/helloworld
-
 server:
-  port: 9090
+  port: 8080
 
 cxf:
+  # base path of the CXF servlet: all web services are available under this path
   path: /codenotfound/ws
+
+app:
+  helloworld:
+    # address of the Hello World web service, used by the client
+    address: http://localhost:${server.port}/codenotfound/ws/helloworld
+
+logging:
+  level:
+    root: WARN
+    com.codenotfound: INFO

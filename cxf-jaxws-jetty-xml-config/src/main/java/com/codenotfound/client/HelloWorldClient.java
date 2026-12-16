@@ -2,25 +2,30 @@ package com.codenotfound.client;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 
-import com.codenotfound.services.helloworld.Greeting;
 import com.codenotfound.services.helloworld.HelloWorldPortType;
-import com.codenotfound.services.helloworld.Person;
+import com.codenotfound.types.helloworld.Greeting;
+import com.codenotfound.types.helloworld.Person;
 
 public class HelloWorldClient {
 
-  private static final Logger LOGGER =
-      LoggerFactory.getLogger(HelloWorldClient.class);
+  private static final Logger LOGGER = LoggerFactory.getLogger(HelloWorldClient.class);
 
-  @Autowired
-  private HelloWorldPortType helloWorldRequesterBean;
+  private final HelloWorldPortType helloWorldProxy;
 
-  public String sayHello(Person person) {
-    Greeting greeting = helloWorldRequesterBean.sayHello(person);
+  public HelloWorldClient(HelloWorldPortType helloWorldProxy) {
+    this.helloWorldProxy = helloWorldProxy;
+  }
 
-    String result = greeting.getText();
-    LOGGER.info("result={}", result);
-    return result;
+  public String sayHello(String firstName, String lastName) {
+    Person person = new Person();
+    person.setFirstName(firstName);
+    person.setLastName(lastName);
+
+    LOGGER.info("Client sending person[firstName={},lastName={}]", firstName, lastName);
+    Greeting greeting = helloWorldProxy.sayHello(person);
+
+    LOGGER.info("Client received greeting='{}'", greeting.getGreeting());
+    return greeting.getGreeting();
   }
 }
