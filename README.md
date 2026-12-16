@@ -8,7 +8,7 @@
 
 Hands-on tutorials that get you up and running with [Apache CXF](https://cxf.apache.org/) and JAX-WS (Jakarta XML Web Services) in record time.
 
-Every tutorial is a **self-contained Maven project** with detailed explanations, working source code and tests that prove it works. The explanation lives in the `README.md` of each folder, right next to the code it describes. Everything is built and tested on every change with **Apache CXF 4.2**, **Spring Boot 4.2** and **Java 25**.
+Every tutorial is a **self-contained Maven project** with detailed explanations, working source code and tests that prove it works. The explanation lives in the `README.md` of each folder, right next to the code it describes. Everything is built and tested on every change with **Apache CXF 4.2** and **Java 25**, on **Spring Boot 4.2** or, for the tutorials without Spring Boot, on **Spring Framework 7.1** and **Jetty 12.1**.
 
 ## What is Apache CXF?
 
@@ -22,38 +22,38 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 ### Basics
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Apache CXF Spring Boot Example](cxf-jaxws-spring-boot/README.md) | Generate the code from a WSDL and publish a SOAP endpoint and client with the CXF Spring Boot starter | Up to date |
-| [Apache CXF Contract First Example](cxf-jaxws-jetty-xml-config/README.md) | Do the same without Spring Boot: a WAR with a Spring XML configuration, deployed on Jetty | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Apache CXF Spring Boot Example](cxf-jaxws-spring-boot/README.md) | Generate the code from a WSDL and publish a SOAP endpoint and client with the CXF Spring Boot starter |
+| [Apache CXF Contract First Example](cxf-jaxws-jetty-xml-config/README.md) | Do the same without Spring Boot: a WAR with a Spring XML configuration, deployed on Jetty |
 
 ### SOAP Headers
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Apache CXF SOAP Header Example](cxf-jaxws-soap-header/README.md) | Add an implicit SOAP header (defined only in the binding) and read it in the endpoint | Up to date |
-| [Apache CXF Explicit SOAP Header Example](cxf-jaxws-soap-header-explicit/README.md) | Add an explicit SOAP header (part of the port type) and read it in the endpoint | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Apache CXF SOAP Header Example](cxf-jaxws-soap-header/README.md) | Add an implicit SOAP header (defined only in the binding) and read it in the endpoint |
+| [Apache CXF Explicit SOAP Header Example](cxf-jaxws-soap-header-explicit/README.md) | Add an explicit SOAP header (part of the port type) and read it in the endpoint |
 
 ### Logging
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Apache CXF Logging Example](cxf-jaxws-logging-logback/README.md) | Log the SOAP request, response and fault messages with the CXF logging feature in Spring Boot | Up to date |
-| [Apache CXF Logging with Logback Example](cxf-jaxws-jetty-logging-logback/README.md) | Log the SOAP messages with SLF4J and Logback, without Spring Boot | Up to date |
-| [Apache CXF Logging with Log4j 2 Example](cxf-jaxws-jetty-logging-log4j2/README.md) | Log the SOAP messages with SLF4J and Log4j 2, without Spring Boot | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Apache CXF Logging Example](cxf-jaxws-logging-logback/README.md) | Log the SOAP request, response and fault messages with the CXF logging feature in Spring Boot |
+| [Apache CXF Logging with Logback Example](cxf-jaxws-jetty-logging-logback/README.md) | Log the SOAP messages with SLF4J and Logback, without Spring Boot |
+| [Apache CXF Logging with Log4j 2 Example](cxf-jaxws-jetty-logging-log4j2/README.md) | Log the SOAP messages with SLF4J and Log4j 2, without Spring Boot |
 
 ### Transport Security
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Apache CXF Basic Authentication Example](cxf-jaxws-basic-authentication/README.md) | Secure an endpoint with HTTP basic authentication and send the credentials from the client | Up to date |
-| [Apache CXF HTTPS Example](cxf-jaxws-https/README.md) | Serve a web service over HTTPS and make the client trust the server certificate | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Apache CXF Basic Authentication Example](cxf-jaxws-basic-authentication/README.md) | Secure an endpoint with HTTP basic authentication and send the credentials from the client |
+| [Apache CXF HTTPS Example](cxf-jaxws-https/README.md) | Serve a web service over HTTPS and make the client trust the server certificate |
 
 ### WS-Security
 
-| Tutorial | What you will learn | Status |
-| --- | --- | --- |
-| [Apache CXF Digital Signature Example](cxf-jaxws-digital-signature/README.md) | Sign SOAP messages and verify the signature with WS-Security | Up to date |
+| Tutorial | What you will learn |
+| --- | --- |
+| [Apache CXF Digital Signature Example](cxf-jaxws-digital-signature/README.md) | Sign SOAP messages and verify the signature with WS-Security |
 
 ## Requirements
 
