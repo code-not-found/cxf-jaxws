@@ -53,7 +53,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
-| [Apache CXF Digital Signature Example](cxf-jaxws-digital-signature/README.md) | Sign SOAP messages and verify the signature with WS-Security | Being updated |
+| [Apache CXF Digital Signature Example](cxf-jaxws-digital-signature/README.md) | Sign SOAP messages and verify the signature with WS-Security | Up to date |
 
 ## Requirements
 
