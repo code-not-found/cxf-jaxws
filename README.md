@@ -47,7 +47,7 @@ _Would you like to see another tutorial? [Open an issue](https://github.com/code
 | Tutorial | What you will learn | Status |
 | --- | --- | --- |
 | [Apache CXF Basic Authentication Example](cxf-jaxws-basic-authentication/README.md) | Secure an endpoint with HTTP basic authentication and send the credentials from the client | Up to date |
-| [Apache CXF HTTPS Example](cxf-jaxws-https/README.md) | Serve a web service over HTTPS and make the client trust the server certificate | Being updated |
+| [Apache CXF HTTPS Example](cxf-jaxws-https/README.md) | Serve a web service over HTTPS and make the client trust the server certificate | Up to date |
 
 ### WS-Security
 

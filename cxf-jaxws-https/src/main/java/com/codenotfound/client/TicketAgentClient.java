@@ -3,26 +3,34 @@ package com.codenotfound.client;
 import java.math.BigInteger;
 import java.util.List;
 
-import org.example.ticketagent.ObjectFactory;
-import org.example.ticketagent.TFlightsResponse;
+import javax.xml.datatype.DatatypeFactory;
+
 import org.example.ticketagent.TListFlights;
 import org.example.ticketagent_wsdl11.TicketAgent;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
 @Component
 public class TicketAgentClient {
 
-  @Autowired
-  private TicketAgent ticketAgentProxyBean;
+  private static final Logger LOGGER = LoggerFactory.getLogger(TicketAgentClient.class);
+
+  private final TicketAgent ticketAgentProxy;
+
+  public TicketAgentClient(TicketAgent ticketAgentProxy) {
+    this.ticketAgentProxy = ticketAgentProxy;
+  }
 
   public List<BigInteger> listFlights() {
-    ObjectFactory factory = new ObjectFactory();
-    TListFlights tListFlights = factory.createTListFlights();
+    TListFlights request = new TListFlights();
+    request.setTravelDate(DatatypeFactory.newDefaultInstance().newXMLGregorianCalendar("2026-12-24"));
+    request.setStartCity("LAX");
+    request.setEndCity("SFO");
 
-    TFlightsResponse response =
-        ticketAgentProxyBean.listFlights(tListFlights);
+    List<BigInteger> flights = ticketAgentProxy.listFlights(request).getFlightNumber();
+    LOGGER.info("Client received flights={}", flights);
 
-    return response.getFlightNumber();
+    return flights;
   }
 }

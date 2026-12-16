@@ -26,6 +26,7 @@
     <module>cxf-jaxws-jetty-logging-logback</module>
     <module>cxf-jaxws-jetty-logging-log4j2</module>
     <module>cxf-jaxws-basic-authentication</module>
+    <module>cxf-jaxws-https</module>
   </modules>
 
 </project>
