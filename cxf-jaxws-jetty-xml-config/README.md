@@ -135,10 +135,10 @@ The plugins:
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
     <cxf.version>4.2.5</cxf.version>
-    <spring.version>7.1.0</spring.version>
+    <spring.version>7.1.1</spring.version>
     <jetty.version>12.1.16</jetty.version>
     <slf4j.version>2.0.20</slf4j.version>
-    <logback.version>1.6.8</logback.version>
+    <logback.version>1.6.10</logback.version>
 
     <junit.version>6.1.3</junit.version>
     <assertj.version>3.27.7</assertj.version>

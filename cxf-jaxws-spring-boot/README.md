@@ -165,7 +165,7 @@ The project inherits its dependency and plugin versions from `spring-boot-starte
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>4.2.0</version>
+    <version>4.2.1</version>
     <relativePath /> <!-- lookup parent from repository -->
   </parent>
 
@@ -503,7 +503,7 @@ Run the tests with the following command in the project folder:
 The output shows the request and the response passing through the client and the endpoint:
 
 ```text
- :: Spring Boot ::                (v4.2.0)
+ :: Spring Boot ::                (v4.2.1)
 
 2026-12-15T21:51:41.447+01:00  INFO 48348 --- [           main] c.codenotfound.SpringCxfApplicationTest  : Starting SpringCxfApplicationTest using Java 25.0.5.1 with PID 48348
 2026-12-15T21:51:41.448+01:00  INFO 48348 --- [           main] c.codenotfound.SpringCxfApplicationTest  : No active profile set, falling back to 1 default profile: "default"
