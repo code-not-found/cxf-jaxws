@@ -1,5 +1,7 @@
 # Apache CXF Contract First Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/cxf-jaxws-jetty-xml-config/)._
+
 This guide walks you through the process of building a contract first SOAP web service and client with [Apache CXF](https://cxf.apache.org/), without Spring Boot: the web service is a WAR file with a Spring XML configuration, and runs on [Jetty](https://jetty.org/).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build the Hello World web service of the [Apache CXF Spring Boot Exampl
 
 ## What You Need
 
-* About 15 minutes
+* About 12 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the Jetty Maven plugin runs the WAR.

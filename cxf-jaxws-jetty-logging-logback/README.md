@@ -1,5 +1,7 @@
 # Apache CXF Logging with Logback Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/cxf-jaxws-jetty-logging-logback/)._
+
 This guide walks you through the process of logging the SOAP messages of an [Apache CXF](https://cxf.apache.org/) web service with [SLF4J](https://www.slf4j.org/) and [Logback](https://logback.qos.ch/), without Spring Boot: the messages go to a log file of their own, which rolls over every day.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will add message logging to the Hello World web application of the [Apache C
 
 ## What You Need
 
-* About 15 minutes
+* About 8 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the Jetty Maven plugin runs the WAR.
