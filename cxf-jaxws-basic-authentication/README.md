@@ -1,5 +1,7 @@
 # Apache CXF Basic Authentication Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/cxf-jaxws-basic-authentication/)._
+
 This guide walks you through the process of securing an [Apache CXF](https://cxf.apache.org/) web service with HTTP basic authentication, using [Spring Boot](https://spring.io/projects/spring-boot) and [Spring Security](https://spring.io/projects/spring-security), and of sending the username and password from a CXF client.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a Spring Boot application with a Ticket Agent web service that on
 
 ## What You Need
 
-* About 15 minutes
+* About 8 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and Spring Boot starts an embedded Tomcat.

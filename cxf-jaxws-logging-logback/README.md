@@ -1,5 +1,7 @@
 # Apache CXF Logging Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/cxf-jaxws-logging-logback/)._
+
 This guide walks you through the process of logging the SOAP request, response and fault messages of an [Apache CXF](https://cxf.apache.org/) client and endpoint in [Spring Boot](https://spring.io/projects/spring-boot), with the logging interceptors and the logging feature of CXF.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a Ticket Agent web service that lists flights, or answers with a 
 
 ## What You Need
 
-* About 15 minutes
+* About 9 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the service runs on the Tomcat server that is embedded in Spring Boot.

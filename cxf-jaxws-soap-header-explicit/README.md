@@ -1,5 +1,7 @@
 # Apache CXF Explicit SOAP Header Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/cxf-jaxws-soap-header-explicit/)._
+
 This guide walks you through the process of adding an explicit SOAP header to a request with [Apache CXF](https://cxf.apache.org/) and [Spring Boot](https://spring.io/projects/spring-boot), and reading it in the endpoint. An explicit header is part of the message of the port type in the WSDL, so CXF puts it in the Java code without any extra option.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build the Ticket Agent web service of the [Apache CXF SOAP Header Examp
 
 ## What You Need
 
-* About 15 minutes
+* About 6 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the service runs on the Tomcat server that is embedded in Spring Boot.

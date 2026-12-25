@@ -1,5 +1,7 @@
 # Apache CXF Digital Signature Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/cxf-jaxws-digital-signature/)._
+
 This guide walks you through the process of signing the SOAP messages of an [Apache CXF](https://cxf.apache.org/) web service and client with WS-Security, using the WS-Security interceptors of CXF, which are based on [Apache WSS4J](https://ws.apache.org/wss4j/), and [Spring Boot](https://spring.io/projects/spring-boot) SSL bundles for the keys and certificates.
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a Spring Boot application with a Ticket Agent web service and a C
 
 ## What You Need
 
-* About 20 minutes
+* About 12 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25. The JDK also provides `keytool`.
 * Nothing else: the Maven wrapper downloads Maven for you, and Spring Boot starts an embedded Tomcat.

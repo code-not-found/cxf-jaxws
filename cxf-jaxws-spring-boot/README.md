@@ -1,5 +1,7 @@
 # Apache CXF Spring Boot Example
 
+_This tutorial is also on [codenotfound.com](https://codenotfound.com/blog/cxf-jaxws-spring-boot/)._
+
 This guide walks you through the process of building a SOAP web service and a client with [Apache CXF](https://cxf.apache.org/) and [Spring Boot](https://spring.io/projects/spring-boot), starting from a WSDL file (contract first).
 
 ## What You Will Build
@@ -8,7 +10,7 @@ You will build a Hello World web service that receives a person's first and last
 
 ## What You Need
 
-* About 15 minutes
+* About 10 minutes to read
 * A favorite text editor or IDE
 * A JDK, version 17 or later. The example uses Java 25.
 * Nothing else: the Maven wrapper downloads Maven for you, and the service runs on the Tomcat server that is embedded in Spring Boot.
